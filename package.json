@@ -1,0 +1,22 @@
+{
+  "name": "gestion-bibliotheque",
+  "version": "1.0.0",
+  "description": "Système de gestion de bibliothèque en JavaScript - TP Algorithmique Orientée Objet",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js",
+    "start": "node test.js"
+  },
+  "keywords": [
+    "javascript",
+    "oop",
+    "bibliotheque",
+    "library",
+    "inheritance",
+    "polymorphism",
+    "encapsulation"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

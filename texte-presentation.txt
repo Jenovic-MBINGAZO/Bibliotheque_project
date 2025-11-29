@@ -1,0 +1,120 @@
+═══════════════════════════════════════════════════════════
+SCRIPT DE PRÉSENTATION - SYSTÈME DE GESTION DE BIBLIOTHÈQUE
+═══════════════════════════════════════════════════════════
+
+INTRODUCTION
+────────────
+Bonjour, je vais vous présenter mon système de gestion de bibliothèque 
+développé en JavaScript. Cette application illustre les concepts 
+fondamentaux de la Programmation Orientée Objet : l'encapsulation, 
+l'héritage et le polymorphisme.
+
+
+PRÉSENTATION GÉNÉRALE
+─────────────────────
+Le système que j'ai développé permet de gérer une bibliothèque complète 
+avec :
+- La gestion des livres (ajout, recherche, emprunt, retour)
+- La gestion des membres (inscription, suivi des emprunts)
+- Une classe Library qui centralise toutes les opérations
+
+L'architecture comprend 4 classes principales :
+1. Book - représente un livre de base
+2. TextBook - une classe spécialisée qui hérite de Book
+3. Member - représente un membre de la bibliothèque
+4. Library - la classe principale qui gère tout le système
+
+
+DÉMONSTRATION DES CONCEPTS
+──────────────────────────
+
+1. ENCAPSULATION
+   "L'encapsulation consiste à protéger les données. Dans mon code, 
+    j'ai utilisé des propriétés privées avec le préfixe #. Par exemple, 
+    dans la classe Book, les propriétés #title, #author et #isAvailable 
+    ne sont pas accessibles directement. On doit passer par des méthodes 
+    publiques comme les getters pour y accéder. Cela garantit l'intégrité 
+    des données et empêche les modifications accidentelles."
+
+2. HÉRITAGE
+   "Pour illustrer l'héritage, j'ai créé la classe TextBook qui hérite 
+    de Book. TextBook récupère automatiquement toutes les fonctionnalités 
+    de Book : le titre, l'auteur, la disponibilité, les méthodes d'emprunt 
+    et de retour. En plus, elle ajoute ses propres propriétés spécifiques 
+    comme la matière, le niveau et l'ISBN. C'est ce qu'on appelle une 
+    relation 'est-un' : un TextBook est un Book, mais avec des 
+    caractéristiques supplémentaires."
+
+3. POLYMORPHISME
+   "Le polymorphisme est démontré par la méthode getInfo(). Toutes les 
+    classes Book et TextBook ont cette méthode, mais elles l'implémentent 
+    différemment. Book affiche simplement le titre et l'auteur, tandis 
+    que TextBook affiche ces informations plus la matière et le niveau. 
+    Le même appel de méthode produit des résultats différents selon le 
+    type d'objet, c'est le polymorphisme."
+
+
+DÉMONSTRATION PRATIQUE
+──────────────────────
+"Maintenant, je vais faire une démonstration pratique :
+
+1. Je crée une bibliothèque : 'Bibliothèque Universitaire'
+2. J'ajoute des livres ordinaires : 'Le Petit Prince' et '1984'
+3. J'ajoute un manuel scolaire qui hérite de Book
+4. J'enregistre des membres : Jean Martin et Marie Dupont
+5. Jean emprunte 'Le Petit Prince'
+6. Marie tente d'emprunter le même livre → échec (déjà emprunté)
+7. Jean retourne le livre
+8. Maintenant le livre est à nouveau disponible
+9. Je fais une recherche par auteur
+10. J'affiche les statistiques de la bibliothèque"
+
+
+POINTS FORTS DU SYSTÈME
+────────────────────────
+- Sécurité : Les données sont protégées par l'encapsulation
+- Validation : Le système vérifie qu'un livre est disponible avant un emprunt
+- Extensibilité : Facile d'ajouter de nouveaux types de livres
+- ID uniques : Génération automatique d'identifiants uniques
+- Recherche avancée : Recherche multi-critères
+- Statistiques : Suivi en temps réel de l'état de la bibliothèque
+
+
+CONCLUSION
+──────────
+"Pour conclure, ce système démontre efficacement les trois concepts 
+principaux de la POO :
+- L'encapsulation avec des propriétés privées protégées
+- L'héritage avec la relation Book vers TextBook
+- Le polymorphisme avec la méthode getInfo() surchargée
+
+L'application est fonctionnelle, bien structurée et respecte les 
+principes de la Programmation Orientée Objet."
+
+
+═══════════════════════════════════════════════════════════
+TEXTE COURT POUR PRÉSENTATION RAPIDE (2-3 minutes)
+═══════════════════════════════════════════════════════════
+
+"Bonjour, je vais vous présenter mon système de gestion de bibliothèque 
+en JavaScript.
+
+Le système comporte 4 classes : Book pour les livres de base, TextBook 
+qui hérite de Book pour illustrer l'héritage, Member pour les membres, 
+et Library qui centralise toute la gestion.
+
+J'ai implémenté trois concepts OOP :
+1. L'encapsulation : les propriétés sont privées et protégées
+2. L'héritage : TextBook hérite de Book et ajoute des caractéristiques 
+   spécifiques
+3. Le polymorphisme : la méthode getInfo() s'adapte selon le type de livre
+
+Je vais maintenant faire une démonstration : création d'une bibliothèque, 
+ajout de livres et membres, simulation d'emprunts et retours, recherche 
+et statistiques.
+
+Le système garantit la sécurité des données, valide les opérations et 
+permet une extension facile pour de nouveaux types de livres."
+
+═══════════════════════════════════════════════════════════
+

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Bibliothèque - Démonstration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1A1A1A;
+            padding: 20px;
+            min-height: 100vh;
+            color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #1A1A1A;
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #8B4513;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #2a2a2a;
+            border-radius: 10px;
+            border: 2px solid #8B4513;
+        }
+
+        .section h2 {
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #8B4513;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #f0f0f0;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #1A1A1A;
+            border: 2px solid #8B4513;
+            border-radius: 5px;
+            color: #f0f0f0;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #cd853f;
+            box-shadow: 0 0 5px rgba(139, 69, 19, 0.5);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: #cd853f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(139, 69, 19, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        #output {
+            background: #1A1A1A;
+            color: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 500px;
+            overflow-y: auto;
+            line-height: 1.6;
+            border: 2px solid #8B4513;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #8B4513;
+        }
+
+        .stat-card h3 {
+            color: #8B4513;
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #f0f0f0;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-message {
+            padding: 10px;
+            background: #2a2a2a;
+            border-left: 4px solid #8B4513;
+            margin-bottom: 15px;
+            color: #f0f0f0;
+        }
+
+        .success {
+            color: #4caf50;
+        }
+
+        .error {
+            color: #f44336;
+        }
+
+        .book-select,
+        .member-select {
+            width: 100%;
+            padding: 12px;
+            background: #1A1A1A;
+            border: 2px solid #8B4513;
+            border-radius: 5px;
+            color: #f0f0f0;
+            font-size: 14px;
+        }
+
+        .action-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .library-status {
+            padding: 15px;
+            background: #2a2a2a;
+            border: 2px solid #8B4513;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .library-status p {
+            color: #f0f0f0;
+            font-size: 1.1em;
+        }
+
+        .library-status .status-label {
+            color: #8B4513;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Système de Gestion de Bibliothèque</h1>
+        
+        <div class="library-status" id="libraryStatus">
+            <p><span class="status-label">État:</span> <span id="statusText">Aucune bibliothèque créée</span></p>
+        </div>
+
+        <!-- Créer une bibliothèque -->
+        <div class="section">
+            <h2>Créer une Bibliothèque</h2>
+            <div class="form-group">
+                <label for="libraryName">Nom de la bibliothèque:</label>
+                <input type="text" id="libraryName" placeholder="Ex: Bibliothèque Universitaire" value="Bibliothèque Universitaire">
+            </div>
+            <button onclick="createLibrary()">Créer la Bibliothèque</button>
+        </div>
+
+        <!-- Ajouter un livre ordinaire -->
+        <div class="section">
+            <h2>Ajouter un Livre Ordinaire</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="bookTitle">Titre du livre:</label>
+                    <input type="text" id="bookTitle" placeholder="Ex: Le Petit Prince">
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Auteur:</label>
+                    <input type="text" id="bookAuthor" placeholder="Ex: Antoine de Saint-Exupéry">
+                </div>
+            </div>
+            <button onclick="addBook()">Ajouter le Livre</button>
+        </div>
+
+        <!-- Ajouter un manuel scolaire -->
+        <div class="section">
+            <h2>Ajouter un Manuel Scolaire (Héritage)</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="textbookTitle">Titre:</label>
+                    <input type="text" id="textbookTitle" placeholder="Ex: Algorithmique et Programmation">
+                </div>
+                <div class="form-group">
+                    <label for="textbookAuthor">Auteur:</label>
+                    <input type="text" id="textbookAuthor" placeholder="Ex: Jean Dupont">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="textbookSubject">Matière:</label>
+                    <input type="text" id="textbookSubject" placeholder="Ex: Informatique">
+                </div>
+                <div class="form-group">
+                    <label for="textbookLevel">Niveau:</label>
+                    <input type="text" id="textbookLevel" placeholder="Ex: L2">
+                </div>
+                <div class="form-group">
+                    <label for="textbookISBN">ISBN:</label>
+                    <input type="text" id="textbookISBN" placeholder="Ex: 978-1234567890">
+                </div>
+            </div>
+            <button onclick="addTextBook()">Ajouter le Manuel Scolaire</button>
+        </div>
+
+        <!-- Enregistrer un membre -->
+        <div class="section">
+            <h2>Enregistrer un Membre</h2>
+            <div class="form-group">
+                <label for="memberName">Nom du membre:</label>
+                <input type="text" id="memberName" placeholder="Ex: Jean Martin">
+            </div>
+            <button onclick="registerMember()">Enregistrer le Membre</button>
+        </div>
+
+        <!-- Emprunter un livre -->
+        <div class="section">
+            <h2>Emprunter un Livre</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="borrowMember">Sélectionner un membre:</label>
+                    <select id="borrowMember" class="member-select">
+                        <option value="">-- Sélectionner un membre --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="borrowBook">Sélectionner un livre:</label>
+                    <select id="borrowBook" class="book-select">
+                        <option value="">-- Sélectionner un livre --</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="borrowBook()">Emprunter le Livre</button>
+        </div>
+
+        <!-- Retourner un livre -->
+        <div class="section">
+            <h2>Retourner un Livre</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="returnMember">Sélectionner un membre:</label>
+                    <select id="returnMember" class="member-select">
+                        <option value="">-- Sélectionner un membre --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="returnBook">Sélectionner un livre à retourner:</label>
+                    <select id="returnBook" class="book-select">
+                        <option value="">-- Sélectionner un livre --</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="returnBook()">Retourner le Livre</button>
+        </div>
+
+        <!-- Recherche -->
+        <div class="section">
+            <h2>Rechercher des Livres</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="searchTitle">Rechercher par titre:</label>
+                    <input type="text" id="searchTitle" placeholder="Titre ou partie du titre">
+                </div>
+                <div class="form-group">
+                    <label for="searchAuthor">Rechercher par auteur:</label>
+                    <input type="text" id="searchAuthor" placeholder="Nom de l'auteur">
+                </div>
+                <div class="form-group">
+                    <label for="searchAvailable">Disponibilité:</label>
+                    <select id="searchAvailable">
+                        <option value="">Tous</option>
+                        <option value="true">Disponibles uniquement</option>
+                        <option value="false">Empruntés uniquement</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="searchBooks()">Rechercher</button>
+        </div>
+
+        <!-- Actions rapides -->
+        <div class="section">
+            <h2>Actions Rapides</h2>
+            <div class="button-group">
+                <button onclick="showAllBooks()">Afficher Tous les Livres</button>
+                <button onclick="showAllMembers()">Afficher Tous les Membres</button>
+                <button onclick="showStatistics()">Afficher les Statistiques</button>
+                <button onclick="generateFullReport()">Générer un Rapport Complet</button>
+                <button onclick="clearOutput()">Effacer la Console</button>
+            </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="section">
+            <h2>Statistiques</h2>
+            <div class="stats" id="stats">
+                <div class="stat-card">
+                    <h3 id="totalBooks">0</h3>
+                    <p>Livres</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="availableBooks">0</h3>
+                    <p>Disponibles</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalMembers">0</h3>
+                    <p>Membres</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="borrowedBooks">0</h3>
+                    <p>Empruntés</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Console de sortie -->
+        <div class="section">
+            <h2>Console de Sortie</h2>
+            <div id="output"></div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script>
+        let library;
+
+        function output(text, className = '') {
+            const outputDiv = document.getElementById('output');
+            const line = document.createElement('div');
+            if (className) line.className = className;
+            line.textContent = text;
+            outputDiv.appendChild(line);
+            outputDiv.scrollTop = outputDiv.scrollHeight;
+        }
+
+        function clearOutput() {
+            document.getElementById('output').innerHTML = '';
+        }
+
+        function updateStats() {
+            if (!library) {
+                document.getElementById('totalBooks').textContent = '0';
+                document.getElementById('availableBooks').textContent = '0';
+                document.getElementById('totalMembers').textContent = '0';
+                document.getElementById('borrowedBooks').textContent = '0';
+                return;
+            }
+            const stats = library.getStatistics();
+            document.getElementById('totalBooks').textContent = stats.totalBooks;
+            document.getElementById('availableBooks').textContent = stats.availableBooks;
+            document.getElementById('totalMembers').textContent = stats.totalMembers;
+            document.getElementById('borrowedBooks').textContent = stats.borrowedBooks;
+        }
+
+        function updateLibraryStatus() {
+            const statusText = document.getElementById('statusText');
+            if (library) {
+                statusText.textContent = `Bibliothèque "${library.name}" active`;
+                statusText.className = 'success';
+            } else {
+                statusText.textContent = 'Aucune bibliothèque créée';
+                statusText.className = '';
+            }
+        }
+
+        function updateSelects() {
+            if (!library) return;
+
+            // Mettre à jour les sélections de membres
+            const memberSelects = ['borrowMember', 'returnMember'];
+            memberSelects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                const currentValue = select.value;
+                select.innerHTML = '<option value="">-- Sélectionner un membre --</option>';
+                library.members.forEach(member => {
+                    const option = document.createElement('option');
+                    option.value = member.id;
+                    option.textContent = `${member.name} (ID: ${member.id.substring(0, 12)}...)`;
+                    select.appendChild(option);
+                });
+                if (currentValue) select.value = currentValue;
+            });
+
+            // Mettre à jour les sélections de livres pour emprunt
+            const borrowBookSelect = document.getElementById('borrowBook');
+            const currentBorrowValue = borrowBookSelect.value;
+            borrowBookSelect.innerHTML = '<option value="">-- Sélectionner un livre --</option>';
+            library.books.filter(book => book.isAvailable).forEach(book => {
+                const option = document.createElement('option');
+                option.value = book.id;
+                option.textContent = `${book.title} - ${book.author}`;
+                borrowBookSelect.appendChild(option);
+            });
+            if (currentBorrowValue) borrowBookSelect.value = currentBorrowValue;
+
+            // Mettre à jour les sélections de livres pour retour
+            const returnBookSelect = document.getElementById('returnBook');
+            returnBookSelect.innerHTML = '<option value="">-- Sélectionner un livre --</option>';
+            
+            // Remplir avec les livres empruntés
+            library.members.forEach(member => {
+                member.borrowedBooks.forEach(book => {
+                    const option = document.createElement('option');
+                    option.value = book.id;
+                    option.dataset.memberId = member.id;
+                    option.textContent = `${book.title} - ${book.author} (emprunté par ${member.name})`;
+                    returnBookSelect.appendChild(option);
+                });
+            });
+        }
+
+        function createLibrary() {
+            const name = document.getElementById('libraryName').value.trim();
+            if (!name) {
+                output('ERREUR: Veuillez entrer un nom pour la bibliothèque', 'error');
+                return;
+            }
+            library = new Library(name);
+            clearOutput();
+            output(`Bibliothèque "${name}" créée avec succès!`, 'success');
+            updateLibraryStatus();
+            updateStats();
+        }
+
+        function addBook() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            const title = document.getElementById('bookTitle').value.trim();
+            const author = document.getElementById('bookAuthor').value.trim();
+            
+            if (!title || !author) {
+                output('ERREUR: Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            try {
+                const book = new Book(title, author);
+                library.addBook(book);
+                output(`Livre ajouté: ${book.getInfo()}`, 'success');
+                document.getElementById('bookTitle').value = '';
+                document.getElementById('bookAuthor').value = '';
+                updateSelects();
+                updateStats();
+            } catch (error) {
+                output(`ERREUR: ${error.message}`, 'error');
+            }
+        }
+
+        function addTextBook() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            const title = document.getElementById('textbookTitle').value.trim();
+            const author = document.getElementById('textbookAuthor').value.trim();
+            const subject = document.getElementById('textbookSubject').value.trim();
+            const level = document.getElementById('textbookLevel').value.trim();
+            const isbn = document.getElementById('textbookISBN').value.trim();
+            
+            if (!title || !author || !subject || !level || !isbn) {
+                output('ERREUR: Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            try {
+                const textbook = new TextBook(title, author, subject, level, isbn);
+                library.addBook(textbook);
+                output(`Manuel scolaire ajouté: ${textbook.getInfo()}`, 'success');
+                output(`Catégorie: ${textbook.getCategory()}`, 'success');
+                document.getElementById('textbookTitle').value = '';
+                document.getElementById('textbookAuthor').value = '';
+                document.getElementById('textbookSubject').value = '';
+                document.getElementById('textbookLevel').value = '';
+                document.getElementById('textbookISBN').value = '';
+                updateSelects();
+                updateStats();
+            } catch (error) {
+                output(`ERREUR: ${error.message}`, 'error');
+            }
+        }
+
+        function registerMember() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            const name = document.getElementById('memberName').value.trim();
+            if (!name) {
+                output('ERREUR: Veuillez entrer un nom', 'error');
+                return;
+            }
+
+            try {
+                const member = new Member(name);
+                library.registerMember(member);
+                output(`Membre enregistré: ${member.getInfo()}`, 'success');
+                document.getElementById('memberName').value = '';
+                updateSelects();
+                updateStats();
+            } catch (error) {
+                output(`ERREUR: ${error.message}`, 'error');
+            }
+        }
+
+        function borrowBook() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            const memberId = document.getElementById('borrowMember').value;
+            const bookId = document.getElementById('borrowBook').value;
+
+            if (!memberId || !bookId) {
+                output('ERREUR: Veuillez sélectionner un membre et un livre', 'error');
+                return;
+            }
+
+            try {
+                const success = library.borrowBook(memberId, bookId);
+                if (success) {
+                    const member = library.findMemberById(memberId);
+                    const book = library.findBookById(bookId);
+                    output(`Emprunt réussi!`, 'success');
+                    output(`${member.getInfo()}`);
+                    output(`${book.getInfo()}`);
+                    updateSelects();
+                    updateStats();
+                } else {
+                    output('ERREUR: Le livre n\'est pas disponible', 'error');
+                }
+            } catch (error) {
+                output(`ERREUR: ${error.message}`, 'error');
+            }
+        }
+
+        function returnBook() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            const memberId = document.getElementById('returnMember').value;
+            const bookId = document.getElementById('returnBook').value;
+
+            if (!memberId || !bookId) {
+                // Essayer de récupérer le membre depuis le select du livre
+                const returnBookSelect = document.getElementById('returnBook');
+                const selectedOption = returnBookSelect.options[returnBookSelect.selectedIndex];
+                if (selectedOption && selectedOption.dataset.memberId) {
+                    const actualMemberId = selectedOption.dataset.memberId;
+                    try {
+                        const success = library.returnBook(actualMemberId, bookId);
+                        if (success) {
+                            const member = library.findMemberById(actualMemberId);
+                            const book = library.findBookById(bookId);
+                            output(`Retour réussi!`, 'success');
+                            output(`${member.getInfo()}`);
+                            output(`${book.getInfo()}`);
+                            updateSelects();
+                            updateStats();
+                        } else {
+                            output('ERREUR: Impossible de retourner ce livre', 'error');
+                        }
+                    } catch (error) {
+                        output(`ERREUR: ${error.message}`, 'error');
+                    }
+                    return;
+                }
+                output('ERREUR: Veuillez sélectionner un livre à retourner', 'error');
+                return;
+            }
+
+            try {
+                const success = library.returnBook(memberId, bookId);
+                if (success) {
+                    const member = library.findMemberById(memberId);
+                    const book = library.findBookById(bookId);
+                    output(`Retour réussi!`, 'success');
+                    output(`${member.getInfo()}`);
+                    output(`${book.getInfo()}`);
+                    updateSelects();
+                    updateStats();
+                } else {
+                    output('ERREUR: Ce membre n\'a pas emprunté ce livre', 'error');
+                }
+            } catch (error) {
+                output(`ERREUR: ${error.message}`, 'error');
+            }
+        }
+
+        function searchBooks() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            const title = document.getElementById('searchTitle').value.trim();
+            const author = document.getElementById('searchAuthor').value.trim();
+            const available = document.getElementById('searchAvailable').value;
+
+            const criteria = {};
+            if (title) criteria.title = title;
+            if (author) criteria.author = author;
+            if (available !== '') criteria.available = available === 'true';
+
+            const results = library.searchBooks(criteria);
+            clearOutput();
+            
+            if (results.length === 0) {
+                output('Aucun livre trouvé correspondant aux critères de recherche.');
+            } else {
+                output(`Résultats de la recherche (${results.length} livre(s) trouvé(s)):\n`);
+                results.forEach((book, index) => {
+                    output(`${index + 1}. ${book.getInfo()}`);
+                });
+            }
+        }
+
+        function showAllBooks() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            clearOutput();
+            output('LISTE DE TOUS LES LIVRES:\n');
+            const books = library.books;
+            if (books.length === 0) {
+                output('Aucun livre dans la bibliothèque.');
+            } else {
+                books.forEach((book, index) => {
+                    output(`${index + 1}. ${book.getInfo()}`);
+                });
+            }
+        }
+
+        function showAllMembers() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            clearOutput();
+            output('LISTE DE TOUS LES MEMBRES:\n');
+            const members = library.members;
+            if (members.length === 0) {
+                output('Aucun membre enregistré.');
+            } else {
+                members.forEach((member, index) => {
+                    output(`${index + 1}. ${member.getInfo()}`);
+                    if (member.borrowedBooks.length > 0) {
+                        output('   Livres empruntés:');
+                        member.borrowedBooks.forEach(book => {
+                            output(`      - ${book.title} par ${book.author}`);
+                        });
+                    }
+                });
+            }
+        }
+
+        function showStatistics() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            clearOutput();
+            const stats = library.getStatistics();
+            output('STATISTIQUES DE LA BIBLIOTHÈQUE:\n');
+            output(`   Total de livres: ${stats.totalBooks}`);
+            output(`   Livres disponibles: ${stats.availableBooks}`);
+            output(`   Livres empruntés: ${stats.borrowedBooks}`);
+            output(`   Total de membres: ${stats.totalMembers}`);
+            output(`   Membres actifs: ${stats.activeBorrowers}`);
+            updateStats();
+        }
+
+        function generateFullReport() {
+            if (!library) {
+                output('ERREUR: Veuillez d\'abord créer une bibliothèque', 'error');
+                return;
+            }
+            clearOutput();
+            output(library.generateReport());
+            updateStats();
+        }
+
+        // Initialisation
+        window.addEventListener('load', () => {
+            updateLibraryStatus();
+            updateStats();
+            output('Bienvenue dans le système de gestion de bibliothèque!');
+            output('Commencez par créer une bibliothèque.');
+        });
+    </script>
+</body>
+</html>
